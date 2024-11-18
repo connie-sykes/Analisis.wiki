@@ -34,8 +34,6 @@ Un servicio actua como una la unidad del sistema, como las celulas; _~Componente
 
 > Gateway: Expone conjunto microservicios **internos** a aplicaciones **externas**
 
-¿Como manejar los datos entre tantos contextos? &rarr; Modelos orientados al obetivo (DDD)
-
 **¡ Puede generar replicación !**
 > ## Microservicios + DDD
 
@@ -45,7 +43,9 @@ Un servicio actua como una la unidad del sistema, como las celulas; _~Componente
 > 3. Permitimos que el **sistema** simplemente **llame a los microservicios** (Tal como hacemos con las librerias)
 > **Recordar INDEPENDENCIA entre MS**
 
-
+### ¿Como manejar los datos entre tantos contextos? &rarr; Modelos orientados al obetivo (DDD)
+#### SAGA
+Forma de administrar la consistencia de datos entre microservicios para **transacciones distribuidas**
 
 
 

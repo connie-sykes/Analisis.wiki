@@ -34,47 +34,48 @@ Escalado rapido y flexible de apps
 Permite hacer pruebas de conceptos o prototipos mas rapidamente, ya que no se afecta la maquina del testeo (?
 
 ## Partes del docker
-### Imagen
+** Imagen**
 Paquete inmutable que contiene la app y todo lo necesario para ejecutarla.
 Sirven como plantillas para crear instancias de dockers en ejecucion
 Se pueden almacenar y compartir a traves de registros de dockers (pagina web)
 
-### Capas
+** Capas**
 Las imagenes se construyen en capas &rarr; versiones incrementales de la imagen
 Cada capa es una serie de cambios (commits)
 Permiten uso eficiente de recursos ya que se puede compartir entre varias imagenes, reduciendo el espacio utilizado y tiempo de transferencia de datos
 
-### Docker en ejecucion
+**Docker en ejecucion**
 Es una instancia de una imagen ejecutada en un host
 Proporcionan un entorno de ejecucion aislado para apps, usando namespaces y cgroups para aislar procesos y recursos
 
-### Volumen
+**Volumen**
 Mecanismos de almacenamiento persistente que se puede utilizar para lamacenar y compartir datos entre contenedores y el host
 Permiten que mantengan su estado y datos a traves de reinicios y actualizaciones, util para apps que requieren almacenamiento duradero (?
 
-### Redes
+**Redes**
 Las configuraciones de red permiten comunicacion de docker y host o red externa
 Puede incluir direcciones IP, puertos, reglas firewall y enlaces entre dockers
 
-### Orquestador
+**Orquestador**
 Herramienta que gestiona el despliegue, escalabilidad y disponibilidad de contenedores en un cluster de servidores (?
 
 > ## Tecnologias
-> ### Dockers
+> **Contenedores**
 > Docker, OpenVZ, LXC linux containers
-> ### Orquestador
+> **Orquestador**
 > Kubernetes
 > Docker Swarm
 > VMware Tanzu
 
 ## Casos de uso
-### Microservicios
+
+**Microservicios**
 Como los docker son pequenos y ligeros son ideales para las arquitecturas de microservicios, son desplegables de forma independiente, pequenos y debilmente acoplados
 
-### Integracion y entrega continua (CI/CD)
+**Integracion y entrega continua (CI/CD)**
 Facilitan implementacion de pipelines CI/CD permitiendo asi la construccion, prueba y despliegue automatizado de apps en distintos entornos
 
-### Modernizacion y migracion
+**Modernizacion y migracion**
 Dockerizar las apps para preparar la migracion a la nube es lo mas comun para este proposito.
 
 

@@ -104,7 +104,7 @@ Se debe tener especial atencion con:
 | Permite vistas especializadas | |
 | Refuerza separacion responsabilidades | Demoras de actualizacion |
 
-# Consistencia
+# Patrones Consistencia
 Como con los servicios los datos se encuentran repartidos, mantener la consistencia es dificil.
 
 > Se va a trabajar desde los microservicios, pero no es exclusivo a esto
@@ -139,11 +139,11 @@ Puede entregar respuestas incoherentes previo a resolver la particion
 * **CA:** No puede garantizar disponibilidad si hay una particion \
 No hay tolerancia a fallos
 
-## Como se consigue esta consistencia?
+### Opciones
 * Transacciones distribuidas (transaccion usando distintos recursos) \
 Se liga a productos existentes, como el commit de dos fases 
 
-** Commit de dos fases \
+### Commit de dos fases
 1. Participantes votan para informar al administrador si su transaccion fue exitosa
 2. Si todos votan que si, el administrador ordena un commit, sino un rollback
 

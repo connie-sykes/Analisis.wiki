@@ -16,6 +16,12 @@ Puede exponer muchas funciones segun el backend
 
 Ofrece manera de gestionar rendimiento, escalamiento y evolucion 
 
+API es la cascara que ofrecen las apps web
+
+App web se pueden construir como colecciones de recursos en servidores accesadas con verbos HTTP
+
+Objetivo es interoperabilidad y escalabilidad
+
 ### Tipos de APIS
 * Publicas: Propuestas como servicio o producto
 * Privadas: Solo son consumidas por apps de la misma empresa

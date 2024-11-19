@@ -33,7 +33,7 @@ Separacion de responsabilidades entre desarrolladores
 Escalado rapido y flexible de apps
 Permite hacer pruebas de conceptos o prototipos mas rapidamente, ya que no se afecta la maquina del testeo (?
 
-## Partes del docker
+## Partes de un contenedor
 ** Imagen**
 Paquete inmutable que contiene la app y todo lo necesario para ejecutarla.
 Sirven como plantillas para crear instancias de dockers en ejecucion

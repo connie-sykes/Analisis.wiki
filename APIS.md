@@ -143,3 +143,81 @@ Errores que afectan esto:
 * Solicitar al cliente construir la URI para acceder a otro recurso (No usar parametros en respuesta, sino retornar el link completo)
 
 ## Seguridad e idempotencia
+**Seguridad:** No causar efectos secundarios
+**Idempotencia:** Proveer igual respuesta a igual parametro
+**No son propiedades intrinsecas a los metodos** , sino garantias para los clientes.
+
+| Metodo | Seguridad | Idempotencia|
+|:-------|:---------:|:-----------:|
+|GET|SI|SI
+|HEAD|SI|SI|
+|OPTIONS|SI|SI|
+|PUT|NO|SI|
+|DELETE|NO|SI|
+|POST|NO|NO|
+
+Seguro &rarr; read-only, pero no implica que el servidor deba responder lo mismo
+
+Idempotente &rarr; repetir request es igual a enviarlo una sola vez \
+&emsp; Da igual hacer 200 PUT, siempre responde con "Actualizado"
+&emsp; En DELETE es complicado, la primera vez retorna "200 OK", pero luego como ya no existe retorna "404 Not Found"
+
+## Asincronia
+POST y DELETE puede ser asincronico, especificando un OK para en ejecucion, y Accpeted para enqueued
+
+# Diseno APIS, paso a paso
+Mal diseno &rarr; negocio no puede crecer
+
+Debe existir un proceso riguroso, sistematico, eficaz y eficiente.
+
+**Identificar Actores y Tareas**
+* Objetivo: elaborar casos de uso y/o diagramas de secuencia en la busqueda de algun objetivo del actor primario
+* Entradas: Requisitos funcionales y no funcionales
+* Salidas esperadas: Casos de uso/Diagramas de secuencia
+
+**Identificar Recursos y Candidatos a API**
+* Objetivo: DEterminar recursos que el actor primario desea acceder para alcanzar su objetivo
+* Entradas: Casos de uso y/o Diagramas de secuencias
+* Salidas: Modelo de API beta
+
+**Como identificamos recursos**
+Analizar diagramas buscando sustantivos (susceptibles a ser creados, buscados, actualizados, borrados)
+
+Granularidad debe estar en funcion de eficiencia en uso de red, tamano reprsentacion y conveniencia
+
+Como su uso sera por un cliente desarrollador, evitar mapeo directo entre entidades y recursos
+
+Recursos similares se agrupan en colecciones (user &rarr; users)
+
+**Validar Modelos API**
+* Objetivo: Revisar y aprobar modelos, sino, se revisa y promueve mejoras necesarias
+* Entradas: Modelo API beta
+* Salidas: Modelo de API :D 
+
+**Elaborar estructura de recursos**
+* Objetivo: Determinar relaciones (independencia, dependencia, asociatividad) entre recursos del modelo
+* Entradas: Modelo API 
+* Salidas: Diseno API beta
+
+**Mapear ciclo de vida**
+* Objetivo: Determinar operaciones fisicas (verbos HTTP) asociadas a recursos
+* Entradas: Modelo API 
+* Salidas: Diseno API beta
+
+**Mapear codigos de respuesta**
+* Objetivo: Determinar codigos de respuesta asociados a operaciones fisicas
+* Entradas: Modelo API 
+* Salidas: Diseno API beta
+
+**Validar Diseno**
+* Objetivo: Determinar si el diseno cumple con los requisitos. \
+Contempla unificacion de recursos, estructura recursos, operaciones, ejemplos, especificacion formal (RAML), proceso de ser el caso.
+* Entradas: Diseno API beta
+* Salidas: Diseno de API :D   
+
+**Documentar API**
+* Objetivo: Elaborar documentacion formal, se hace de forma paralela (toda la info relevante se registra) \
+Se puede hacer usando RAML (Restful API Modeling Languaje)
+* Entradas: 
+* Salidas: Documentacion API 
+

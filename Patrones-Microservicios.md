@@ -150,4 +150,38 @@ Se liga a productos existentes, como el commit de dos fases
 Si se cae el administrador, si se cae un participante, si falla la transaccion aun con el voto si, o si los recursos no estan disponibles
 
 ### SAGA
-Se debe usar una secuencia coordinada mediante mensajeria asincrona
+Se utiliza en el caso de bases de datos distribuidas
+
+Una solucion es utilizar modelos orientados al objetivo (DDD)
+
+Se debe usar una secuencia coordinada mediante mensajeria asincrona para cada comando de actualizacion
+
+Forma de administrar la consistencia de datos entre microservicios para **transacciones distribuidas**
+
+Es una secuencia de transacciones que actualiza cda servicio y desencadena el siguiente paso de la transaccion. En caso de error, se **compensan las acciones** &ne; rollback !!
+
+Cada trasaccion local se ejecuta INDEPENDIENTEMENTE 
+
+* Mensajeria asincrona: permite que la ejecucion de los diferentes pasos a pesar de si se cae un participante
+
+* No son aisladas entre si (transacciones ACID si)
+
+* Deben ser revertidas con compensaciones
+
+|          | One-to-One | One-to-Many |
+| ---------|------------|-------------|
+| Sincrona | Request/responde |       |
+| Asincrona| Request/response asincrono, notificaciones de un sentido | Publicar/suscribir, Publicar/respuesta asincrona |
+
+* Dado que una saga se compone de n pasos, no se puede hacer un rollback de todo
+&rdsh; transacciones compensatorias (inversas)
+
+**Pasos:**
+1. Comando trigger de saga
+2.
+
+
+
+ 
+
+

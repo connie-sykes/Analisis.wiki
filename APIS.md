@@ -148,7 +148,7 @@ Errores que afectan esto:
 * Usar recursos como gateways (NO usar recurso generico endpoint para solicitar filtrado de info) 
 * Solicitar al cliente construir la URI para acceder a otro recurso (No usar parametros en respuesta, sino retornar el link completo)
 
-## Seguridad e idempotencia
+### Seguridad e idempotencia
 **Seguridad:** No causar efectos secundarios
 **Idempotencia:** Proveer igual respuesta a igual parametro
 **No son propiedades intrinsecas a los metodos** , sino garantias para los clientes.
@@ -168,10 +168,10 @@ Idempotente &rarr; repetir request es igual a enviarlo una sola vez \
 &emsp; Da igual hacer 200 PUT, siempre responde con "Actualizado"
 &emsp; En DELETE es complicado, la primera vez retorna "200 OK", pero luego como ya no existe retorna "404 Not Found"
 
-## Asincronia
+### Asincronia
 POST y DELETE puede ser asincronico, especificando un OK para en ejecucion, y Accpeted para enqueued
 
-# Diseno APIS, paso a paso
+### Diseno APIS, paso a paso
 Mal diseno &rarr; negocio no puede crecer
 
 Debe existir un proceso riguroso, sistematico, eficaz y eficiente.

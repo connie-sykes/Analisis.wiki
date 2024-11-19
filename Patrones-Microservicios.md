@@ -57,10 +57,10 @@ El patron no dice que elemento sera encargado de gestionar la composicion, pero 
 * App frontend para la consulta \
 &rdsh; Mas lento el acceso a servicios, no es practica para clientes fuera del firewall
 
-* Parte del API Gateway
+* Parte del API Gateway \
 &rdsh; permite que el cliente recupere datos de multiples servicios con una sola llamada
 
-* Servicio independiente
+* Servicio independiente \
 &rdsh; Para operaciones cuya logica de agregacion es demasiado compleja para pertenecer a una API
 
 Una api composer debe llamar a los servicios del proveedor en paralelo para minimizar tiempo de respuesta, pero a veces se necesita sincronia &rarr; genera latencia

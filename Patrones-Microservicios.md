@@ -1,5 +1,3 @@
-![](https://github.com/connie-sykes/Analisis/blob/5f109d49cd724bc376a55e472725d0e4b26a84a7/Screenshot%20from%202024-11-19%2002-15-18.png)
-
 **Entrega una solucion generica a un problema recurrente**
 
 Tambien se entiende como una idea que ha sido util en la practica y probablemente es util en otros
@@ -128,8 +126,6 @@ Hace referencia a tener el mismo valor %rarr; coherencia respecto al negocio
 
 Muchas veces se prioriza disponibilidad ante consistencia
 
-
-
 En este contexto distribuido se considera el **teorema CAP**
 > Consistencia, Availability, Partition tolerance
 
@@ -148,21 +144,21 @@ Puede entregar respuestas incoherentes previo a resolver la particion
 * **CA:** No puede garantizar disponibilidad si hay una particion \
 No hay tolerancia a fallos
 
-**OPCIONES PARA CONSITENCIA** 
+**OPCIONES PARA CONSISTENCIA** 
 
 * Transacciones distribuidas (transaccion usando distintos recursos) \
 Se liga a productos existentes, como el commit de dos fases 
 
-| Commit de dos fases &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; | Saga &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; |
-|----------|------------|
-|  | Sistema distribuido |
-| Depende de disponibilidad de admin y participantes | Tiene herramientas para estas situaciones |
-| Rollback local | Compensaciones |
-| Sincrona | Mensajeria Asincrona |
-| | Necesita sincronizar respuestas al final |
-| Transaccion atomica | Transaccion compensable, pivote y recuperable |
-| Aisladas | NO aisladas, hay mezcla de datos |
-
+| Commit de dos fases &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;       | Saga &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; |
+|----------------------------------------------------------------------|-------------------------------------------------|
+| Sistema compacto, recursos tienen su propia DB                       | Sistema distribuido, ta todo repartido           |
+| Depende de disponibilidad de admin y participantes                   | Tiene herramientas para estas situaciones        |
+| Rollback local                                                       | Compensaciones                                   |
+| Sincrona                                                             | Mensajeria Asincrona                             |
+|                                                                      | Necesita sincronizar respuestas al final         |
+| Transaccion atomica                                                  | Transaccion compensable, pivote y recuperable    |
+| Aisladas                                                             | NO aisladas, hay mezcla de datos                 | 
+|
 
 ### Commit de dos fases
 1. Participantes votan para informar al administrador si su transaccion fue exitosa
@@ -189,9 +185,9 @@ Cada trasaccion local se ejecuta INDEPENDIENTEMENTE
 
 * Deben ser revertidas con compensaciones
 
-|          | One-to-One | One-to-Many |
-| ---------|------------|-------------|
-| Sincrona | Request/responde |       |
+|          | One-to-One                                               | One-to-Many |
+| ---------|----------------------------------------------------------|-------------|
+| Sincrona | Request/responde                                         |       |
 | Asincrona| Request/response asincrono, notificaciones de un sentido | Publicar/suscribir, Publicar/respuesta asincrona |
 
 * Dado que una saga se compone de n pasos, no se puede hacer un rollback de todo
@@ -204,15 +200,24 @@ Cada trasaccion local se ejecuta INDEPENDIENTEMENTE
 4. Si uno falla, trigger compensaciones
 
 **Como coordinar una saga?**
+
+| Coreografia &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; | Orquestar &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; |
+|----------------------------------------|-------------------------------------------------|
+| Garantiza orden especifico             | Segun las respuestas se elige el siguiente paso |
+| Simplicidad, suscripciones al anterior | Separacion de responsabilidades hasta cierto punto|
+| Cierto acoplamiento                    | Bajo acoplamiento                               |
+| Desarrollo complejo de entender        | Concentra logica en orquestador                 |
+
+
 > ##### Coreografiar
 > Participante se comunican mediante eventos
 > Cada uno se suscribe al evento de otro (espera el aviso de OK, ahora dale)
 
-> | Ventajas | Desventajas |
-> | -------- | ------------|
-> | Simplicidad, evento al crear actualizar o eliminar | Dificil de entender el desarrollo |
-> | Acoplamiento flexible, se suscribe pero no saben de ellos | Puede crear cierto acoplamiento |
-> | | Puede generar dependencia ciclica (no necesariamente malo) |
+> | Ventajas                                                  | Desventajas                       |
+> | --------------------------------------------------------- | ----------------------------------|
+> | Simplicidad, evento al crear actualizar o eliminar        | Dificil de entender el desarrollo |
+> | Acoplamiento flexible, se suscribe pero no saben de ellos | Puede crear cierto acoplamiento   |
+> |                                                           | Puede generar dependencia ciclica (no necesariamente malo) |
 
 > ##### Orquestar
 > Hay un encargado de dar los avisos a los participantes
@@ -255,6 +260,7 @@ Esto puede generar:
 * Releer datos antes de actualizar (evitar dirty reads)
 * Guardar registros de operaciones requeridas
 
+![](https://github.com/connie-sykes/Analisis/blob/5f109d49cd724bc376a55e472725d0e4b26a84a7/Screenshot%20from%202024-11-19%2002-15-18.png)
 
 
 

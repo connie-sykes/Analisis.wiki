@@ -49,6 +49,21 @@ No son balas de plata, no siempre es adecuado
 
 Evaluarlo mediante el uso de patrones es lo mejor
 
+## Arquitectura tipica
+* Adaptador entrante (maneja solicitudes e invoca logica)
+* Adaptador saliente (invocado por logica, invoca servicios y apps)
+
+** Adaptador API REST: \
+Entrante, implementa API REST que invoca logica
+
+** OrderCommandHandlers: \
+Entrante, consume mensajes de comando e invoca logica
+
+** Adaptador DataBase: \
+Salida, invocada por logica para acceder a la DB
+
+** Adaptador de publicacion de eventos de dominio: \
+Saliente, publica eventos en intermediario de mensajes.
 
 
 

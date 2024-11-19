@@ -1,1 +1,1 @@
-:3
+![](https://github.com/connie-sykes/Analisis/blob/5f109d49cd724bc376a55e472725d0e4b26a84a7/Screenshot%20from%202024-11-19%2002-15-18.png)

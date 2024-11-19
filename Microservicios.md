@@ -47,5 +47,9 @@ Un servicio actua como una la unidad del sistema, como las celulas; _~Componente
 #### SAGA
 Forma de administrar la consistencia de datos entre microservicios para **transacciones distribuidas**
 
+Es una secuencia de transacciones que actualiza cda servicio y desencadena el siguiente paso de la transaccion. En caso de error, se **compensan las acciones** &ne; rollback !!
+
+Se utiliza en el caso de bases de datos distribuidas
+
 
 

@@ -1,6 +1,6 @@
 ![](https://github.com/connie-sykes/Analisis/blob/5f109d49cd724bc376a55e472725d0e4b26a84a7/Screenshot%20from%202024-11-19%2002-15-18.png)
 
-Entrega una solucion generica a un problema recurrente
+**Entrega una solucion generica a un problema recurrente**
 
 Tambien se entiende como una idea que ha sido util en la practica y probablemente es util en otros
 
@@ -53,5 +53,101 @@ Como se requiere consultar a varios servicios, se consultan a cada uno y luego s
 1. Revisar cada uno de los servicios a consultar 
 2. Requiere realizar consultas por servicios y componer las respuestas
 
+El patron no dice que elemento sera encargado de gestionar la composicion, pero hay opciones:
+* App frontend para la consulta \
+&rdsh; Mas lento el acceso a servicios, no es practica para clientes fuera del firewall
+
+* Parte del API Gateway
+&rdsh; permite que el cliente recupere datos de multiples servicios con una sola llamada
+
+* Servicio independiente
+&rdsh; Para operaciones cuya logica de agregacion es demasiado compleja para pertenecer a una API
+
+Una api composer debe llamar a los servicios del proveedor en paralelo para minimizar tiempo de respuesta, pero a veces se necesita sincronia &rarr; genera latencia
+
+| Ventajas | Desventajas |
+| ---------|-------------|
+| Simple e intuitivo| Consistencia |
+| | Overhead por multiples llamadas |
+| | Riesgo disponibilidad, la cual disminuye con cantidad de servicios llamdos |
+
+## CQRS
+**Command Query Responsability Segregation**
+Utiliza eventos para mantener un pov de solo lectura, replicando los datos desde cada servicio
+
+* Existen una o mas vistas
+* Eventos que replican datos y actualizan vistas
+
+> Se puede implementar dentro de un mismo servicio
+
+Se crean servicios que solo consulten a la vista encargada
+
+No indica como se disenan las vistas, pero da una idea
+
+* Modulo de acceso a datos, los controladores consultan a este modulo para acceder a la base de datos
+
+El tipo de base de datos y su diseno debe:
+
+* Implementer eficientemente las operaciones de consulta
+* Implementar eficientemente las operaciones de actualizacion 
+* Depende de los datos que almacenamos
+* Depente de la forma en que se consultan los datos
+
+Se debe tener especial atencion con:
+* Concurrencia
+* Manejo de eventos e idempotencia
+* Consistencia eventual
+
+| Ventajas | Desventajas|
+|----------|------------|
+| Consultas complejas eficientes | Complejo de implementar |
+| Permite vistas especializadas | |
+| Refuerza separacion responsabilidades | Demoras de actualizacion |
+
+# Consistencia
+Como con los servicios los datos se encuentran repartidos, mantener la consistencia es dificil.
+
+> Se va a trabajar desde los microservicios, pero no es exclusivo a esto
+
+Desde el concepto ACID, una vez terminada la transaccion la base de datos debe quedar en estado consistente, pero nuestro contexto es distribuido, no una sola base de datos.
+
+> Atomicidad, Consistencia, Aislamiento, Durabilidad
+
+Hace referencia a tener el mismo valor %rarr; coherencia respecto al negocio
+
+**Consistencia eventual** &rarr; Incoherencia actual **no implica** coherencia futura 
+
+Muchas veces se prioriza disponibilidad ante consistencia
 
 
+
+En este contexto distribuido se considera el **teorema CAP**
+> Consistencia, Availability, Partition tolerance
+
+**Consistencia:** Capacidad de dar la misma respuesta independiente de donde se consulte
+**Availability:** Capacidad de entregar una respuesta ante una consulta
+**Partition tolerance:** Ausencia de un nodo no afecta al sistema
+
+Pero solo se pueden asegurar dos de los tres elementos.
+
+* **CP:** Para cuidar consistencia, se mata un nodo hasta que se normalice \
+Genera demora en respuestas 
+
+* **AP:** Todos los nodos estan disponibles en particiones, pero hay problemas de sincronizacion \
+Puede entregar respuestas incoherentes previo a resolver la particion
+
+* **CA:** No puede garantizar disponibilidad si hay una particion \
+No hay tolerancia a fallos
+
+## Como se consigue esta consistencia?
+* Transacciones distribuidas (transaccion usando distintos recursos) \
+Se liga a productos existentes, como el commit de dos fases 
+
+** Commit de dos fases \
+1. Participantes votan para informar al administrador si su transaccion fue exitosa
+2. Si todos votan que si, el administrador ordena un commit, sino un rollback
+
+Si se cae el administrador, si se cae un participante, si falla la transaccion aun con el voto si, o si los recursos no estan disponibles
+
+### SAGA
+Se debe usar una secuencia coordinada mediante mensajeria asincrona

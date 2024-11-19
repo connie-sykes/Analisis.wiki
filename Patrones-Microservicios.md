@@ -178,7 +178,64 @@ Cada trasaccion local se ejecuta INDEPENDIENTEMENTE
 
 **Pasos:**
 1. Comando trigger de saga
-2.
+2. Cada paso ejecuta transacciones locales en distintos servicios
+3. Los participantes ejecutan transacciones en cierto orden
+4. Si uno falla, trigger compensaciones
+
+#### Como coordinar una saga?
+> ##### Coreografiar
+> Participante se comunican mediante eventos
+> Cada uno se suscribe al evento de otro (espera el aviso de OK, ahora dale)
+
+> | Ventajas | Desventajas |
+> | -------- | ------------|
+> | Simplicidad, evento al crear actualizar o eliminar | Dificil de entender el desarrollo |
+> | Acoplamiento flexible, se suscribe pero no saben de ellos | Puede crear cierto acoplamiento |
+> | | Puede generar dependencia ciclica (no necesariamente malo) |
+
+> ##### Orquestar
+> Hay un encargado de dar los avisos a los participantes
+
+> Existen mensajes comandos
+
+> Respuestas son procesadas y decide pasos a seguir
+
+> | Ventajas | Desventajas |
+> | -------- | ------------|
+> | Dependencias simples | Concentra logica en orquestador |
+> | Bajo acoplamiento |  |
+> | Separacion responsabilidades y logica negocio simple|  |
+
+**Transacciones**
+Pueden ser:
+
+* Compensables: Pueden anularse con compensacion \
+> Crear orden, Verificar detalle del consumidor, Crear ticket
+* Pivote: Si esta se confirma, saga continua ejecucion, es un **punto de control** . Puede no ser compensable ni recuperable
+> Checkear tarjeta de credito
+* Recuperables: Garantia de exito, siguen luego del pivote
+> Aprobar orden restaurant, Aprobar orden
+
+**Caracteristicas de SAGA** 
+* Atomicidad: O se ejecutan o no
+* Consistencia eventual: se asegura entre servicios y por cada una internamente
+* Durabilidad: Efectos son duraderos en cada servicio
+* **NO ASEGURA AISLAMIENTO**
+
+Esto puede generar:
+* Lost updates: actualizar datos sin leer los cambios en cola (se pierden cambios)
+* Dirty reads: lee datos en medio de una modificacion de otra saga
+* Fuzzy/nonrepeatable reads: lee datos en distintos momentos obteniendo distintos datos (se modifico entre medio por otra saga)
+
+**Enfrentamiento de problemas**
+* Se implementan flags para los datos que puedan cambiar (lock)
+* Disenar actualizaciones para que se realicen en cualquier orden (orden update no afecta)
+* Disenar pasos de la saga para disminuir riesgos
+* Releer datos antes de actualizar (evitar dirty reads)
+* Guardar registros de operaciones requeridas
+
+
+
 
 
 

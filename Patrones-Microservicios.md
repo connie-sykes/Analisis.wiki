@@ -139,7 +139,8 @@ Puede entregar respuestas incoherentes previo a resolver la particion
 * **CA:** No puede garantizar disponibilidad si hay una particion \
 No hay tolerancia a fallos
 
-### Opciones
+**OPCIONES PARA CONSITENCIA** 
+
 * Transacciones distribuidas (transaccion usando distintos recursos) \
 Se liga a productos existentes, como el commit de dos fases 
 
@@ -182,7 +183,7 @@ Cada trasaccion local se ejecuta INDEPENDIENTEMENTE
 3. Los participantes ejecutan transacciones en cierto orden
 4. Si uno falla, trigger compensaciones
 
-#### Como coordinar una saga?
+**Como coordinar una saga?**
 > ##### Coreografiar
 > Participante se comunican mediante eventos
 > Cada uno se suscribe al evento de otro (espera el aviso de OK, ahora dale)

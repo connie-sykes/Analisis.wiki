@@ -58,36 +58,36 @@ El consumidor de la API decide que hace con lo pedido
 
 ## Principios
 
-#### Identificacion de recursos en solicitudes
+**Identificacion de recursos en solicitudes**
 Se identifican los recursos y se separan de las representaciones enviadas al cliente (URIS)
 
-#### Administracion de recursos mediente representaciones
+**Administracion de recursos mediente representaciones**
 Cliente recibe archivos que representan recursos, y deben tener la info suficiente como para ser modificadas o eliminadas
 
-#### Mensajes autodescriptivos
+**Mensajes autodescriptivos**
 El mensaje es claro sobre la manera en la que se debe procesar la informacion
 
-#### Hipermedios como motor del estado de la app
+**Hipermedios como motor del estado de la app**
 Despues de que el cliente acceda a un recurso, pueda descubrir todo el catalogo de posiblidades mediante hipervinculos
 
 ## Restricciones
 
-#### 1. Arquitectura cliente-servidor
+**1. Arquitectura cliente-servidor**
 Compuesta por clientes, servidores y recursos. Administra solicitudes con HTTP
 
-#### 2. Sistema sin estado
+**2. Sistema sin estado**
 Info del cliente esta en su posesion, no en el servidor
 
-#### 3. Almacenamiento en cache
+**3. Almacenamiento en cache**
 Esto elimina necesidad de interaccion cliete-servidor. Indica si se puede y por cuanto tiempo
 
-#### 4. Sistema en capas
+**4. Sistema en capas**
 Interacciones cliente-servidor son mediadas por capas como equilibrio de carga, caches compartidos o seguridad.
 
-#### 5. Disponibilidad de codigo on demand
+**5. Disponibilidad de codigo on demand**
 **OPCIONAL** Pueden ampliar funciones del cliente transfiriendo codigo
 
-#### 6. Interfaz uniforme
+**6. Interfaz uniforme**
 Verbo HTTP + recurso
 
 ***

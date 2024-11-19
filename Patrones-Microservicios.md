@@ -153,6 +153,17 @@ No hay tolerancia a fallos
 * Transacciones distribuidas (transaccion usando distintos recursos) \
 Se liga a productos existentes, como el commit de dos fases 
 
+| Commit de dos fases &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; | Saga &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; |
+|----------|------------|
+|  | Sistema distribuido |
+| Depende de disponibilidad de admin y participantes | Tiene herramientas para estas situaciones |
+| Rollback local | Compensaciones |
+| Sincrona | Mensajeria Asincrona |
+| | Necesita sincronizar respuestas al final |
+| Transaccion atomica | Transaccion compensable, pivote y recuperable |
+| Aisladas | NO aisladas, hay mezcla de datos |
+
+
 ### Commit de dos fases
 1. Participantes votan para informar al administrador si su transaccion fue exitosa
 2. Si todos votan que si, el administrador ordena un commit, sino un rollback

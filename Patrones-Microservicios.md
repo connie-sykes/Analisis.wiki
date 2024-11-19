@@ -48,7 +48,7 @@ Realizar las consultas es simple generalmente
 En separacion de contextos se necesita recurrir a multiples DB para responder a la consulta
 
 | API Composition | CQRS |
-|----------------|------|
+|--------------------------------------------------------|----------------------------------------------------|
 | Sincrona | Asincrona |
 | Acceso es mas lento | Acceso rapido, no espero a nadie |
 | Para pocos servicios | Para muchos servicios |

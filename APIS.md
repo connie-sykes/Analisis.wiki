@@ -26,7 +26,7 @@ Objetivo es interoperabilidad y escalabilidad
 * Publicas: Propuestas como servicio o producto
 * Privadas: Solo son consumidas por apps de la misma empresa
 
-## API Web
+### API Web
 Permiten su uso en variados sistemas, pero no es su objetivo
 
 **No aseguran reuso ni lo quieren** \

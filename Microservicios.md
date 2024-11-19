@@ -28,9 +28,11 @@ Un servicio actua como una la unidad del sistema, como las celulas; _~Componente
 | Ventajas  | Desventajas |
 | ------------- | ------------- |
 | Usan poco codigo  | Arq. distribuidas usan otras consideraciones?  |
-| Simples, un puro objetivo  | Info esta distribuida en distintos contextos  |
+| Simples, un puro objetivo  | Info esta distribuida en distintos contextos (Revisar consistencia enevutal, comunicacion entre servicios) |
 | Escalables - independientes| Dificiles de administrar (solvable) |
 | Independientes de tecnología | |
+| Aislamiento ante fallas | Operaciones mas complejas (Observabilidad y solucion de problemas)|
+| Pipeline despliegue mas rapido | | 
 
 > Gateway: Expone conjunto microservicios **internos** a aplicaciones **externas**
 
@@ -42,6 +44,11 @@ Un servicio actua como una la unidad del sistema, como las celulas; _~Componente
 > 2. Separamos las bases de datos, **Cada MS es dueño de sus datos**
 > 3. Permitimos que el **sistema** simplemente **llame a los microservicios** (Tal como hacemos con las librerias)
 > **Recordar INDEPENDENCIA entre MS**
+
+No son balas de plata, no siempre es adecuado
+
+Evaluarlo mediante el uso de patrones es lo mejor
+
 
 ### ¿Como manejar los datos entre tantos contextos? &rarr; Modelos orientados al obetivo (DDD)
 #### SAGA

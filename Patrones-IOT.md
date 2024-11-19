@@ -1,1 +1,1 @@
-:3
+![](https://preview.redd.it/vorp-is-love-vorp-is-life-v0-npganm10g5ad1.png?width=1080&crop=smart&auto=webp&s=680bfe91af1b4ea72cd394295e0228ba4cf671e3)

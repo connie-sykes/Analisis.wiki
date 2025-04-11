@@ -6,7 +6,9 @@ En el proyecto, la cuenta de servicio y la cuenta de google que este ejecutando 
 Para la visualización de los registros, edición y creación desde el código.
 
 El rol **logging.admin** concede acceso completo a la API de logging en el producto.
-![](attachment/c1ff08d91a06d031bd3a5c06ea98785f.png)
+![c1ff08d91a06d031bd3a5c06ea98785f](https://github.com/user-attachments/assets/478c7fdb-10c8-481b-bc96-080633dfd43c)
+
+
 >[!important]
 >Para más detalle respecto de los permisos que se pueden conceder, visitar
 >https://cloud.google.com/logging/docs/access-control?hl=es-419#overview

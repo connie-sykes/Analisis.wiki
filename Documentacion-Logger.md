@@ -8,6 +8,8 @@ Para la visualización de los registros, edición y creación desde el código.
 El rol **logging.admin** concede acceso completo a la API de logging en el producto.
 ![c1ff08d91a06d031bd3a5c06ea98785f](https://github.com/user-attachments/assets/478c7fdb-10c8-481b-bc96-080633dfd43c)
 
+![](attachment/c1ff08d91a06d031bd3a5c06ea98785f.png)
+
 
 >[!important]
 >Para más detalle respecto de los permisos que se pueden conceder, visitar
@@ -25,9 +27,13 @@ Es necesario tener alguna extension de donde extraer las credenciales de la cuen
 
 ## Acceso al explorador
 Para acceder al explorador de registros, te diriges a la consola de google cloud correspondiente a tu proyecto (https://console.cloud.google.com/)
+
 Seleccionas tu proyecto
+![image](attachment/059a71d7cc4135e4edb5e3338fc9c020.png)
+
 ![](attachment/059a71d7cc4135e4edb5e3338fc9c020.png)
- Y te diriges a la barra de búsqueda en el borde superior. Allí buscas "Explorador de registros"
+
+Y te diriges a la barra de búsqueda en el borde superior. Allí buscas "Explorador de registros"
 
 ![](attachment/7d24db7349ace0e226ed5150f895434e.png)
 Para ver como fijar este producto en tu menu del proyecto, dirigirse a [[#Fijar el producto]]

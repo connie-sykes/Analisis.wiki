@@ -7,7 +7,7 @@ Para la visualización de los registros, edición y creación desde el código.
 
 El rol **logging.admin** concede acceso completo a la API de logging en el producto.
 ![](attachment/c1ff08d91a06d031bd3a5c06ea98785f.png)
->[!note]
+>[!important]
 >Para más detalle respecto de los permisos que se pueden conceder, visitar
 >https://cloud.google.com/logging/docs/access-control?hl=es-419#overview
 >https://cloud.google.com/logging/docs/access-control?hl=es-419#console_permissions
@@ -47,7 +47,7 @@ Y así se vera cuando tengas tu logger funcionando
 ![](attachment/4b08e4692810b1ea751aded1050fe666.png)
 
 
->[!note] Recorrido de la interfaz
+>[!important]
 >Favor consultar la siguiente documentación para un recorrido en detalle y mejor explicado de la interfaz del explorador: https://cloud.google.com/logging/docs/view/logs-explorer-interface?hl=es-419#logs-viewer-interface
 
 ## "Etiquetas" en registros
@@ -94,8 +94,8 @@ Y se nos desplegara un panel para ingresar nuestras consultas mediante texto
 ![](attachment/0fc216e077288f988a334d3dec4715bf.png)
 Aqui entra en juego lo que mencionamos anteriormente de "Especificar el campo a buscar", pero ojo que aqui no realiza busquedas en subcadenas, sino que busca coincidencias exactas.
 
->[!note]- Busquedas en subcadenas
->Para búsquedas más generales en campos especificos se deben utilizar las expresiones regulares, favor consultar la siguiente documentacion para más información: https://github.com/google/re2/wiki/Syntax :
+>[!important]
+>Para búsquedas más generales en campos especificos, o contenidas en subcadenas, se deben utilizar las expresiones regulares, favor consultar la siguiente documentacion para más información: https://github.com/google/re2/wiki/Syntax :
 >
 >![](attachment/a350c691549543f1ffe55f731216592a.png)
 
@@ -176,7 +176,7 @@ Puedes cambiar el nivel del log aprovechando los métodos de la librería loggin
 ```logging.getLogger().setLevel(logging.DEBUG)```
 ```logging.getLogger().setLevel(logging.INFO)```
 
->[!note] 
+>[!important] 
 >Para más informacion respecto de un uso basico del logger, favor visitar https://cloud.google.com/python/docs/reference/logging/latest/direct-lib-usage
 ## Logs personalizados
 Para logs personalizados, o forzados, dado que GC no muestra en los registros más información aparte del mensaje, se puede enviar un registro estructurado con campos extra para poder filtrar en el explorador de registros.
@@ -297,7 +297,7 @@ def before_cursor_execute(conn, cursor, statement, parameters, context, executem
 ```
 etc.
 
->[!sugerencia]
+>[!tip]
 >Crear un nuevo schema para los registros de las consultas SQL, para así poder filtrar según la base de datos que recibió la consulta
 ### Exception Handlers 
 

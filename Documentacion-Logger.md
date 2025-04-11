@@ -283,6 +283,9 @@ sys.stdout = PrintLogger()
 sys.stderr = PrintLogger() 
 ```
 
+![image]()
+
+
 ## Middlewares útiles
 
 Los middleware te permitirán automatizar el registro de ciertas ejecuciones, facilitando la implementacion y mantencion.

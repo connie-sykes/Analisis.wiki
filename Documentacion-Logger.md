@@ -283,7 +283,7 @@ sys.stdout = PrintLogger()
 sys.stderr = PrintLogger() 
 ```
 
-![image]()
+![image](https://github.com/connie-sykes/Analisis/blob/main/attachment/Pasted%20image%2020250410234951.png)
 
 
 ## Middlewares útiles

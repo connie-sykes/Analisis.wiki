@@ -374,7 +374,7 @@ etc.
 
 >	Créditos a Sergio Mora
 
-Estos se encargarían de capturar cualquier excepción en el código y enviarla con un log nivel exception a los registros.
+Estos se encargarían de capturar cualquier excepción en el código y devolverla en el cliente que realizo la peticion.
 
 Se creara un archivo llamado error_handler.py en una carpeta llamada "middleware" 
 ```
@@ -472,5 +472,6 @@ Global exception handler se encarga de manejar todos los tipos de excepciones qu
 
 o en un bloque try-except, ambos decoradores ```@app.exception_handler(Exception)``` y ```@app.exception_handler(HTTPException)``` recibirían la excepción, pero según el tipo son los campos que se pueden extraer, por ejemplo, en una excepción HTTP se incluye un ```status_code``` que no viene en el resto.
 
-Este handler lo capturaría y enviaría 
+De igual forma que en el anterior, este handler captura el error y lo devuelve al cliente correspondiente que hizo la peticion.
+En caso de que Google Cloud Logging no detecte la peticion fallida, en las funciones dentro del decorador @app.exception_handler, luego del return puedes loggear como excepcion (logging.exception()) el JSON devuelto por el handler.
 
